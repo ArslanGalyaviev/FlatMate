@@ -35,3 +35,24 @@ class Flat(Base):
     shared_rent = Column(Boolean, nullable=False, default=False)
     status = Column(String(20), nullable=False, default="draft")
     rejection_reason = Column(Text)
+
+
+class FlatPhoto(Base):
+    __tablename__ = "flat_photos"
+
+    id = Column(Integer, primary_key=True)
+    flat_id = Column(
+        Integer, ForeignKey("flats.id", ondelete="CASCADE"), nullable=False
+    )
+    file_key = Column(String(255), nullable=False)
+
+
+class Document(Base):
+    __tablename__ = "documents"
+
+    id = Column(Integer, primary_key=True)
+    flat_id = Column(
+        Integer, ForeignKey("flats.id", ondelete="CASCADE"), nullable=False
+    )
+    document_type = Column(String(50), nullable=False)
+    file_key = Column(String(255), nullable=False)

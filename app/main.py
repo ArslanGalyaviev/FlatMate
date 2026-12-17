@@ -1,15 +1,24 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app import models
 from app.database import engine
-from app.routers import flats, users
+from app.routers import admin, flats, users
+from app.storage import create_buckets
 
-models.Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="FlatMate")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    models.Base.metadata.create_all(bind=engine)
+    create_buckets()
+    yield
+
+
+app = FastAPI(title="FlatMate", lifespan=lifespan)
 
 app.include_router(users.router)
 app.include_router(flats.router)
+app.include_router(admin.router)
 
 
 @app.get("/")

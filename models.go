@@ -1,10 +1,19 @@
 package main
 
+type FlatStatus string
+
+const (
+	StatusPending  FlatStatus = "pending"
+	StatusVerified FlatStatus = "verified"
+	StatusRejected FlatStatus = "rejected"
+)
+
 type Flat struct {
-	ID      int64  `json:"id"`
-	Address string `json:"address"`
-	Price   int    `json:"price"`
-	Square  int    `json:"square"`
+	ID      int64      `json:"id"`
+	Address string     `json:"address"`
+	Price   int        `json:"price"`
+	Square  int        `json:"square"`
+	Status  FlatStatus `json:"status"`
 }
 
 type CreateFlatRequest struct {

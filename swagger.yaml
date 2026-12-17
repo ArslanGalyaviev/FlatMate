@@ -1,0 +1,89 @@
+openapi: 3.0.3
+info:
+  title: FlatMate API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /register:
+    post:
+      summary: Регистрация пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                role:
+                  type: string
+                  enum: [owner, tenant]
+      responses:
+        '201':
+          description: Пользователь создан
+
+  /login:
+    post:
+      summary: Вход в аккаунт
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Успешный вход
+
+  /flats:
+    post:
+      summary: Создание квартиры
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                address:
+                  type: string
+                price:
+                  type: integer
+                square:
+                  type: number
+      responses:
+        '200':
+          description: Запрос обработан
+        '201':
+          description: Квартира создана
+
+  /flats/search:
+    get:
+      summary: Поиск квартир
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Результаты поиска
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

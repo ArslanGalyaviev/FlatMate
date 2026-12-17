@@ -42,7 +42,7 @@ func (s *Server) searchFlatsHandler(w http.ResponseWriter, r *http.Request) {
 		FROM flats AS f
 		JOIN users AS u ON u.id = $1
 		WHERE f.price <= u.max_price
-		AND f.square >= u.min_square`,
+		AND f.square >= u.min_square AND f.status = 'verified'`,
 		userID,
 	)
 
@@ -62,6 +62,7 @@ func (s *Server) searchFlatsHandler(w http.ResponseWriter, r *http.Request) {
 			&flat.Address,
 			&flat.Price,
 			&flat.Square,
+			&flat.Status,
 		)
 		if err != nil {
 			http.Error(w, "Ошибка чтения квартиры", http.StatusInternalServerError)

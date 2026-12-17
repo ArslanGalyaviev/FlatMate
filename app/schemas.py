@@ -1,5 +1,5 @@
 from typing import Literal
-
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
@@ -68,3 +68,18 @@ class ProfileData(BaseModel):
 class MatchingResponse(BaseModel):
     score: int
     mismatches: list[str]
+
+
+class ApplicationCreate(BaseModel):
+    message: str | None = Field(default=None, max_length=1000)
+
+
+class ApplicationResponse(BaseModel):
+    id: int
+    flat_id: int
+    tenant_id: int
+    message: str | None
+    status: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

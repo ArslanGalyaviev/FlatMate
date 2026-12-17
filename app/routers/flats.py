@@ -4,6 +4,7 @@ from fastapi import File, UploadFile
 from PIL import Image, UnidentifiedImageError
 from app.models import Document
 from app.storage import DOCUMENTS_BUCKET
+from app.models import Application
 
 from app.models import FlatPhoto
 from app.storage import PHOTOS_BUCKET, upload_file, get_file_url, delete_file
@@ -41,7 +42,13 @@ def get_flats(
     shared_rent: bool | None = None,
     db: Session = Depends(get_db),
 ):
-    query = db.query(Flat).filter(Flat.status == "verified")
+    occupied_flats = db.query(Application.flat_id).filter(
+        Application.status == "accepted"
+    )
+
+    query = db.query(Flat).filter(
+        Flat.status == "verified", Flat.id.notin_(occupied_flats)
+    )
 
     if city:
         query = query.filter(Flat.city.ilike(city))

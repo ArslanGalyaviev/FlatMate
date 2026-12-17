@@ -1,5 +1,5 @@
 from sqlalchemy import Boolean, Column, ForeignKey, Integer, String, Text
-
+from sqlalchemy import DateTime, func
 from app.database import Base
 
 
@@ -88,3 +88,23 @@ class FlatProfile(Base):
     cleanliness = Column(Integer, nullable=False)
     guests = Column(String(20), nullable=False)
     noise = Column(String(20), nullable=False)
+
+
+class Application(Base):
+    __tablename__ = "applications"
+
+    id = Column(Integer, primary_key=True)
+
+    flat_id = Column(
+        Integer, ForeignKey("flats.id", ondelete="CASCADE"), nullable=False
+    )
+
+    tenant_id = Column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+
+    message = Column(Text)
+    status = Column(String(20), nullable=False, default="pending")
+    created_at = Column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )

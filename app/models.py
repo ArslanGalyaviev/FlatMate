@@ -56,3 +56,35 @@ class Document(Base):
     )
     document_type = Column(String(50), nullable=False)
     file_key = Column(String(255), nullable=False)
+
+
+class TenantProfile(Base):
+    __tablename__ = "tenant_profiles"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False
+    )
+
+    sleep_schedule = Column(String(20), nullable=False)
+    smoking = Column(Boolean, nullable=False)
+    pets = Column(Boolean, nullable=False)
+    cleanliness = Column(Integer, nullable=False)
+    guests = Column(String(20), nullable=False)
+    noise = Column(String(20), nullable=False)
+
+
+class FlatProfile(Base):
+    __tablename__ = "flat_profiles"
+
+    id = Column(Integer, primary_key=True)
+    flat_id = Column(
+        Integer, ForeignKey("flats.id", ondelete="CASCADE"), unique=True, nullable=False
+    )
+
+    sleep_schedule = Column(String(20), nullable=False)
+    smoking = Column(Boolean, nullable=False)
+    pets = Column(Boolean, nullable=False)
+    cleanliness = Column(Integer, nullable=False)
+    guests = Column(String(20), nullable=False)
+    noise = Column(String(20), nullable=False)

@@ -52,3 +52,19 @@ class FlatResponse(FlatCreate):
 
 class OwnerFlatResponse(FlatResponse):
     rejection_reason: str | None = None
+
+
+class ProfileData(BaseModel):
+    sleep_schedule: Literal["early", "late", "mixed"]
+    smoking: bool
+    pets: bool
+    cleanliness: int = Field(ge=1, le=5)
+    guests: Literal["rarely", "sometimes", "often"]
+    noise: Literal["quiet", "moderate", "loud"]
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class MatchingResponse(BaseModel):
+    score: int
+    mismatches: list[str]

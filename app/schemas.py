@@ -27,3 +27,28 @@ class UserResponse(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class FlatCreate(BaseModel):
+    title: str = Field(min_length=3, max_length=150)
+    description: str | None = None
+    city: str = Field(min_length=1, max_length=100)
+    address: str = Field(min_length=1, max_length=255)
+    price: int = Field(gt=0)
+    square: int = Field(gt=0)
+    rooms: int = Field(ge=0)
+    floor: int | None = Field(default=None, gt=0)
+    total_floors: int | None = Field(default=None, gt=0)
+    shared_rent: bool = False
+
+
+class FlatResponse(FlatCreate):
+    id: int
+    owner_id: int
+    status: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class OwnerFlatResponse(FlatResponse):
+    rejection_reason: str | None = None

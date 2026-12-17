@@ -1,0 +1,37 @@
+from sqlalchemy import Boolean, Column, ForeignKey, Integer, String, Text
+
+from app.database import Base
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True)
+    username = Column(String(50), nullable=False)
+    email = Column(String(255), unique=True, nullable=False)
+    password_hash = Column(Text, nullable=False)
+    role = Column(String(20), nullable=False, default="tenant")
+
+    phone = Column(String(20))
+    full_name = Column(String(150))
+
+
+class Flat(Base):
+    __tablename__ = "flats"
+
+    id = Column(Integer, primary_key=True)
+    owner_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+
+    title = Column(String(150), nullable=False)
+    description = Column(Text)
+    city = Column(String(100), nullable=False)
+    address = Column(String(255), nullable=False)
+    price = Column(Integer, nullable=False)
+    square = Column(Integer, nullable=False)
+    rooms = Column(Integer, nullable=False)
+    floor = Column(Integer)
+    total_floors = Column(Integer)
+
+    shared_rent = Column(Boolean, nullable=False, default=False)
+    status = Column(String(20), nullable=False, default="draft")
+    rejection_reason = Column(Text)

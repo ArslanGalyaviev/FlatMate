@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.auth import get_current_user
 from app.schemas import UserResponse
+from app.schemas import PersonalData, PersonalDataResponse
 
 from app.auth import create_access_token, hash_password, verify_password
 from app.database import get_db
@@ -50,4 +51,24 @@ def login(data: UserLogin, db: Session = Depends(get_db)):
 
 @router.get("/me", response_model=UserResponse)
 def get_me(user: User = Depends(get_current_user)):
+    return user
+
+
+@router.get("/me/personal", response_model=PersonalDataResponse)
+def get_personal_data(user: User = Depends(get_current_user)):
+    return user
+
+
+@router.put("/me/personal", response_model=PersonalDataResponse)
+def update_personal_data(
+    data: PersonalData,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    for key, value in data.model_dump().items():
+        setattr(user, key, value)
+
+    db.commit()
+    db.refresh(user)
+
     return user

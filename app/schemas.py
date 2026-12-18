@@ -1,6 +1,7 @@
 from typing import Literal
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from datetime import date
 
 
 class UserRegister(BaseModel):
@@ -81,5 +82,25 @@ class ApplicationResponse(BaseModel):
     message: str | None
     status: str
     created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class PersonalData(BaseModel):
+    full_name: str = Field(min_length=3, max_length=150)
+    phone: str = Field(min_length=10, max_length=20)
+    passport_series: str = Field(pattern=r"^[0-9]{4}$")
+    passport_number: str = Field(pattern=r"^[0-9]{6}$")
+    passport_issued_by: str = Field(min_length=3, max_length=255)
+    passport_issue_date: date
+
+
+class PersonalDataResponse(BaseModel):
+    full_name: str | None
+    phone: str | None
+    passport_series: str | None
+    passport_number: str | None
+    passport_issued_by: str | None
+    passport_issue_date: date | None
 
     model_config = ConfigDict(from_attributes=True)

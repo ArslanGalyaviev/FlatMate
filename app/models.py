@@ -1,6 +1,7 @@
 from sqlalchemy import Boolean, Column, ForeignKey, Integer, String, Text
 from sqlalchemy import DateTime, func
 from app.database import Base
+from sqlalchemy import Date
 
 
 class User(Base):
@@ -14,6 +15,10 @@ class User(Base):
 
     phone = Column(String(20))
     full_name = Column(String(150))
+    passport_series = Column(String(4))
+    passport_number = Column(String(6))
+    passport_issued_by = Column(String(255))
+    passport_issue_date = Column(Date)
 
 
 class Flat(Base):

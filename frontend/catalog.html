@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Каталог квартир — FlatMate</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="house"></i>
+                </div>
+                <span>Flat<span class="accent">Mate</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="/static/catalog.html" class="accent">Снять жильё</a>
+                <a href="/static/catalog.html?shared_rent=true">Найти соседа</a>
+                <a href="/#advantages">О сервисе</a>
+            </nav>
+
+            <div class="header-actions" id="header-actions">
+                <a href="/static/login.html" class="btn btn-light">
+                    Войти
+                </a>
+
+                <a href="/static/register.html" class="btn btn-primary">
+                    Регистрация
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <div class="breadcrumbs">
+                <a href="/">Главная</a>
+                <i data-lucide="chevron-right"></i>
+                <span>Каталог квартир</span>
+            </div>
+
+            <h1>Аренда квартир</h1>
+
+            <p>Найдите жильё, которое подходит именно вам</p>
+        </div>
+
+        <div class="catalog-layout">
+
+            <aside class="filters-panel">
+
+                <div class="filters-heading">
+                    <h3>
+                        <i data-lucide="sliders-horizontal"></i>
+                        Фильтры
+                    </h3>
+
+                    <button id="reset-filters" type="button">
+                        Сбросить
+                    </button>
+                </div>
+
+                <form id="filters-form">
+
+                    <div class="filter-group">
+                        <label for="filter-city">Город</label>
+
+                        <div class="input-wrapper">
+                            <i data-lucide="map-pin"></i>
+                            <input type="text" id="filter-city" name="city" placeholder="Введите город">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Стоимость в месяц, ₽</label>
+
+                        <div class="price-range">
+                            <div class="input-wrapper">
+                                <input type="number" name="min_price" min="0" placeholder="От"
+                                    aria-label="Минимальная цена">
+                            </div>
+
+                            <div class="input-wrapper">
+                                <input type="number" name="max_price" min="0" placeholder="До"
+                                    aria-label="Максимальная цена">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Количество комнат</label>
+
+                        <div class="rooms-selector">
+
+                            <label>
+                                <input type="radio" name="rooms" value="0">
+                                <span>Студия</span>
+                            </label>
+
+                            <label>
+                                <input type="radio" name="rooms" value="1">
+                                <span>1</span>
+                            </label>
+
+                            <label>
+                                <input type="radio" name="rooms" value="2">
+                                <span>2</span>
+                            </label>
+
+                            <label>
+                                <input type="radio" name="rooms" value="3">
+                                <span>3</span>
+                            </label>
+
+                            <label>
+                                <input type="radio" name="rooms" value="4">
+                                <span>4</span>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label for="min-square">Площадь, м²</label>
+
+                        <div class="input-wrapper">
+                            <i data-lucide="maximize"></i>
+                            <input type="number" id="min-square" name="min_square" min="0"
+                                placeholder="Минимальная площадь">
+                        </div>
+
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="shared_rent" value="true">
+                            Совместная аренда
+                        </label>
+                    </div>
+
+                    <div class="verified-info">
+                        <i data-lucide="shield-check"></i>
+                        <span>Все объявления прошли проверку документов</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i data-lucide="search"></i>
+                        Показать квартиры
+                    </button>
+
+                </form>
+
+            </aside>
+
+            <section class="catalog-results">
+
+                <div class="catalog-toolbar">
+
+                    <p id="results-count">Загрузка...</p>
+
+                    <div class="sort-wrapper">
+                        <i data-lucide="arrow-up-down"></i>
+
+                        <select id="sort" aria-label="Сортировка">
+                            <option value="new">Сначала новые</option>
+                            <option value="cheap">Сначала дешевле</option>
+                            <option value="expensive">Сначала дороже</option>
+                            <option value="large">Сначала просторнее</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="catalog-grid" id="catalog-grid"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="house"></i>
+                </div>
+                <span>Flat<span class="accent">Mate</span></span>
+            </a>
+
+            <p>© 2026 FlatMate</p>
+
+            <a href="/">На главную</a>
+
+        </div>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/catalog.js"></script>
+
+</body>
+
+</html>

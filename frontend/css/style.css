@@ -977,3 +977,316 @@ h2 {
         font-size: 24px;
     }
 }
+
+/* Заголовки страниц */
+
+.page-heading {
+    margin: 40px 0 36px;
+}
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--secondary);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.breadcrumbs a:hover {
+    color: var(--primary);
+}
+
+.breadcrumbs svg {
+    width: 15px;
+    height: 15px;
+}
+
+.page-heading h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+}
+
+.page-heading>p {
+    color: var(--secondary);
+    font-size: 16px;
+}
+
+
+/* Каталог */
+
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 80px;
+    min-height: 65vh;
+}
+
+.filters-panel {
+    background: white;
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+.filters-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.filters-heading h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+}
+
+.filters-heading button {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.filters-heading button:hover {
+    text-decoration: underline;
+}
+
+.filter-group {
+    margin-bottom: 24px;
+}
+
+.filter-group>label:first-child {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.filter-group .input-wrapper {
+    height: 46px;
+}
+
+.price-range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.price-range .input-wrapper {
+    min-width: 0;
+    padding: 0 10px;
+}
+
+.rooms-selector {
+    display: flex;
+    gap: 6px;
+}
+
+.rooms-selector label {
+    position: relative;
+    flex: 1;
+    cursor: pointer;
+}
+
+.rooms-selector input {
+    position: absolute;
+    opacity: 0;
+}
+
+.rooms-selector span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 9px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.rooms-selector span:hover {
+    border-color: var(--primary);
+}
+
+.rooms-selector input:checked+span {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.rooms-selector input:focus-visible+span {
+    outline: 3px solid var(--primary-light);
+}
+
+.filter-group>label.checkbox-label {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.verified-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f0fdfa;
+    color: var(--primary-dark);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+.filters-panel .btn {
+    width: 100%;
+    height: 48px;
+}
+
+
+/* Результаты поиска */
+
+.catalog-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.catalog-toolbar>p {
+    color: var(--secondary);
+    font-size: 15px;
+}
+
+.sort-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+}
+
+.sort-wrapper svg {
+    width: 17px;
+    height: 17px;
+    color: var(--secondary);
+}
+
+.sort-wrapper select {
+    border: none;
+    background: transparent;
+    outline: none;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.catalog-grid .flat-image {
+    height: 250px;
+}
+
+.catalog-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 420px;
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: white;
+}
+
+.catalog-empty>svg {
+    width: 48px;
+    height: 48px;
+    color: var(--primary);
+    margin-bottom: 22px;
+}
+
+.catalog-empty h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.catalog-empty p {
+    font-size: 15px;
+    color: var(--secondary);
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1050px) {
+    .catalog-layout {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .filters-panel {
+        padding: 18px;
+    }
+
+    .catalog-grid {
+        gap: 16px;
+    }
+
+    .catalog-grid .flat-image {
+        height: 190px;
+    }
+}
+
+@media (max-width: 850px) {
+    .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .rooms-selector {
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    .catalog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .page-heading h1 {
+        font-size: 30px;
+    }
+
+    .catalog-grid .flat-image {
+        height: 230px;
+    }
+
+    .catalog-empty {
+        padding: 24px;
+        min-height: 300px;
+    }
+}

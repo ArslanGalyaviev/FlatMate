@@ -10,3 +10,4 @@ __pycache__/
 .codex/
 demo_images/
 demo_documents/
+storage_backup/

@@ -1,5 +1,9 @@
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
 from app import models
 from app.database import engine
 from app.routers import admin, applications, contracts, flats, matching, users
@@ -22,7 +26,9 @@ app.include_router(matching.router)
 app.include_router(applications.router)
 app.include_router(contracts.router)
 
+app.mount("/static", StaticFiles(directory="frontend"), name="static")
 
-@app.get("/")
+
+@app.get("/", include_in_schema=False)
 def root():
-    return {"message": "FlatMate API"}
+    return FileResponse("frontend/index.html")

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlatMate — аренда жилья</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="house"></i>
+                </div>
+                <span>Flat<span class="accent">Mate</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="/static/catalog.html">Снять жильё</a>
+                <a href="/static/catalog.html?shared_rent=true">Найти соседа</a>
+                <a href="#advantages">О сервисе</a>
+            </nav>
+
+            <div class="header-actions" id="header-actions">
+                <a href="/static/login.html" class="btn btn-light">
+                    Войти
+                </a>
+
+                <a href="/static/register.html" class="btn btn-primary">
+                    Регистрация
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <i data-lucide="shield-check"></i>
+                    Проверенные объявления
+                </div>
+
+                <h1>
+                    Найди жильё.<br>
+                    <span>Найди своих.</span>
+                </h1>
+
+                <p>
+                    Снимай квартиру без лишних переживаний.
+                    Проверяем документы, подбираем соседей
+                    и помогаем оформить договор.
+                </p>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+                    alt="Светлая гостиная">
+
+                <div class="floating-card">
+                    <div class="floating-icon">
+                        <i data-lucide="badge-check"></i>
+                    </div>
+
+                    <div>
+                        <strong>Документы проверены</strong>
+                        <p>Паспорт и выписка ЕГРН</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="search-panel">
+
+            <form class="search-form" id="search-form">
+
+                <div class="search-field">
+                    <label for="city">Город</label>
+
+                    <div class="input-wrapper">
+                        <i data-lucide="map-pin"></i>
+                        <input id="city" type="text" placeholder="Например, Москва">
+                    </div>
+                </div>
+
+                <div class="search-field">
+                    <label for="rooms">Комнаты</label>
+
+                    <div class="input-wrapper">
+                        <i data-lucide="door-open"></i>
+
+                        <select id="rooms">
+                            <option value="">Неважно</option>
+                            <option value="0">Студия</option>
+                            <option value="1">1 комната</option>
+                            <option value="2">2 комнаты</option>
+                            <option value="3">3 комнаты</option>
+                            <option value="4">4 комнаты</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-field">
+                    <label for="max-price">Бюджет в месяц</label>
+
+                    <div class="input-wrapper">
+                        <i data-lucide="wallet"></i>
+                        <input id="max-price" type="number" min="0" placeholder="До, ₽">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary search-button">
+                    <i data-lucide="search"></i>
+                    Найти
+                </button>
+
+            </form>
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="shared-rent">
+                Рассматриваю совместную аренду
+            </label>
+
+        </section>
+
+        <section class="section" id="advantages">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">ПОЧЕМУ FLATMATE</span>
+                    <h2>Аренда без лишних забот</h2>
+                </div>
+            </div>
+
+            <div class="advantages-grid">
+
+                <article class="advantage-card">
+                    <div class="feature-icon green">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <h3>Проверенные квартиры</h3>
+
+                    <p>
+                        Проверяем документы собственника
+                        перед публикацией объявления.
+                    </p>
+                </article>
+
+                <article class="advantage-card">
+                    <div class="feature-icon purple">
+                        <i data-lucide="users"></i>
+                    </div>
+
+                    <h3>Совместимые соседи</h3>
+
+                    <p>
+                        Сравниваем привычки, режим дня и образ
+                        жизни, чтобы вам было комфортно вместе.
+                    </p>
+                </article>
+
+                <article class="advantage-card">
+                    <div class="feature-icon orange">
+                        <i data-lucide="file-check-2"></i>
+                    </div>
+
+                    <h3>Договор за пару минут</h3>
+
+                    <p>
+                        Автоматически заполняем шаблон договора
+                        данными собственника и арендатора.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">КАТАЛОГ</span>
+                    <h2>Свежие объявления</h2>
+                </div>
+
+                <a href="/static/catalog.html" class="text-link">
+                    Все квартиры
+                    <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="flats-grid" id="flats-grid">
+                <p class="empty-state">Загружаем объявления...</p>
+            </div>
+
+        </section>
+
+        <section class="owner-banner">
+
+            <div>
+                <h2>Сдаёте квартиру?</h2>
+
+                <p>
+                    Разместите объявление и найдите подходящих
+                    жильцов вместе с FlatMate.
+                </p>
+            </div>
+
+            <a href="/static/register.html?role=owner" class="btn btn-white">
+                Разместить объявление
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="house"></i>
+                </div>
+                <span>Flat<span class="accent">Mate</span></span>
+            </a>
+
+            <p>© 2026 FlatMate</p>
+
+            <a href="/static/catalog.html">Каталог квартир</a>
+
+        </div>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/main.js"></script>
+
+</body>
+
+</html>

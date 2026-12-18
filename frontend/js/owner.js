@@ -186,7 +186,7 @@ async function createOwnerFlatCard(flat) {
 
     if (flat.status === "verified") {
         try {
-            const photos = await apiRequest(`/flats/${flat.id}/photos`);
+            const photos = await apiRequest(`/flats/my/${flat.id}/photos`);
 
             if (photos.length > 0) {
                 const image = document.createElement("img");
@@ -194,8 +194,10 @@ async function createOwnerFlatCard(flat) {
                 image.src = photos[0].url;
                 image.alt = flat.title;
 
-                card.querySelector(".owner-flat-image")
-                    .replaceChildren(image);
+                image.onload = function () {
+                    card.querySelector(".owner-flat-image")
+                        .replaceChildren(image);
+                };
             }
 
         } catch (error) {
@@ -452,7 +454,7 @@ async function loadReceivedApplications() {
 
                 </div>
 
-                <p>Арендатор №${application.tenant_id}</p>
+                <p class="tenant-name"></p>
 
                 <p>Дата подачи: ${date}</p>
 
@@ -466,7 +468,8 @@ async function loadReceivedApplications() {
 
             card.querySelector(".application-message").textContent =
                 application.message || "Без сообщения";
-
+            card.querySelector(".tenant-name").textContent =
+                `Арендатор: ${application.tenant_name}`;
             const actions = card.querySelector(".application-actions");
 
             if (application.status === "pending") {

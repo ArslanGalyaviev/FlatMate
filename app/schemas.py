@@ -86,6 +86,10 @@ class ApplicationResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class ReceivedApplicationResponse(ApplicationResponse):
+    tenant_name: str
+
+
 class PersonalData(BaseModel):
     full_name: str = Field(min_length=3, max_length=150)
     phone: str = Field(min_length=10, max_length=20)

@@ -5,6 +5,7 @@ from app.auth import get_current_owner, get_current_tenant
 from app.database import get_db
 from app.models import Application, Flat, User
 from app.schemas import ApplicationCreate, ApplicationResponse
+from app.schemas import ReceivedApplicationResponse
 
 router = APIRouter(prefix="/applications", tags=["Заявки"])
 
@@ -66,17 +67,35 @@ def get_my_applications(
     )
 
 
-@router.get("/received", response_model=list[ApplicationResponse])
+@router.get("/received", response_model=list[ReceivedApplicationResponse])
 def get_received_applications(
     db: Session = Depends(get_db), owner: User = Depends(get_current_owner)
 ):
-    return (
-        db.query(Application)
-        .join(Flat)
+    applications = (
+        db.query(Application, User.username)
+        .join(Flat, Application.flat_id == Flat.id)
+        .join(User, Application.tenant_id == User.id)
         .filter(Flat.owner_id == owner.id)
         .order_by(Application.created_at.desc())
         .all()
     )
+
+    result = []
+
+    for application, username in applications:
+        result.append(
+            {
+                "id": application.id,
+                "flat_id": application.flat_id,
+                "tenant_id": application.tenant_id,
+                "tenant_name": username,
+                "message": application.message,
+                "status": application.status,
+                "created_at": application.created_at,
+            }
+        )
+
+    return result
 
 
 @router.patch("/{application_id}/cancel")

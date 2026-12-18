@@ -5,6 +5,9 @@ from PIL import Image, UnidentifiedImageError
 from app.models import Document
 from app.storage import DOCUMENTS_BUCKET
 from app.models import Application
+import logging
+
+from botocore.exceptions import BotoCoreError, ClientError
 
 from app.models import FlatPhoto
 from app.storage import PHOTOS_BUCKET, upload_file, get_file_url, delete_file
@@ -100,6 +103,22 @@ def get_owner_flat(flat_id: int, owner_id: int, db: Session):
     return flat
 
 
+def check_flat_available(flat: Flat, db: Session):
+    db.refresh(flat, with_for_update=True)
+
+    accepted = (
+        db.query(Application)
+        .filter(Application.flat_id == flat.id, Application.status == "accepted")
+        .first()
+    )
+
+    if accepted:
+        raise HTTPException(
+            status_code=409,
+            detail="Нельзя изменить или удалить квартиру с принятой заявкой",
+        )
+
+
 @router.put("/{flat_id}", response_model=OwnerFlatResponse)
 def update_flat(
     flat_id: int,
@@ -108,6 +127,8 @@ def update_flat(
     owner: User = Depends(get_current_owner),
 ):
     flat = get_owner_flat(flat_id, owner.id, db)
+
+    check_flat_available(flat, db)
 
     for key, value in data.model_dump().items():
         setattr(flat, key, value)
@@ -129,8 +150,29 @@ def delete_flat(
 ):
     flat = get_owner_flat(flat_id, owner.id, db)
 
+    check_flat_available(flat, db)
+
+    photos = db.query(FlatPhoto).filter(FlatPhoto.flat_id == flat_id).all()
+
+    documents = db.query(Document).filter(Document.flat_id == flat_id).all()
+
+    photo_keys = [photo.file_key for photo in photos]
+    document_keys = [document.file_key for document in documents]
+
     db.delete(flat)
     db.commit()
+
+    for key in photo_keys:
+        try:
+            delete_file(PHOTOS_BUCKET, key)
+        except (BotoCoreError, ClientError, OSError):
+            logging.exception("Ошибка удаления фотографии")
+
+    for key in document_keys:
+        try:
+            delete_file(DOCUMENTS_BUCKET, key)
+        except (BotoCoreError, ClientError, OSError):
+            logging.exception("Ошибка удаления документа")
 
     return {"message": "Объявление удалено"}
 
@@ -266,3 +308,19 @@ def upload_documents(
         delete_file(DOCUMENTS_BUCKET, key)
 
     return {"message": "Объявление отправлено на проверку"}
+
+
+@router.get("/my/{flat_id}/photos")
+def get_owner_photos(
+    flat_id: int,
+    db: Session = Depends(get_db),
+    owner: User = Depends(get_current_owner),
+):
+    get_owner_flat(flat_id, owner.id, db)
+
+    photos = db.query(FlatPhoto).filter(FlatPhoto.flat_id == flat_id).all()
+
+    return [
+        {"id": photo.id, "url": get_file_url(PHOTOS_BUCKET, photo.file_key)}
+        for photo in photos
+    ]

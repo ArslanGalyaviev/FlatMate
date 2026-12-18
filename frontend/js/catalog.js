@@ -148,6 +148,24 @@ let requestNumber = 0;
 
 
 async function loadCatalog() {
+    const sharedRent = filtersForm.elements.shared_rent.checked;
+    document.getElementById("nav-rent").classList.toggle("accent", !sharedRent);
+    document.getElementById("nav-shared").classList.toggle("accent", sharedRent);
+
+    const title = document.querySelector(".page-heading h1");
+    const description = document.querySelector(".page-heading p");
+    const breadcrumb = document.querySelector(".breadcrumbs span");
+
+    if (sharedRent) {
+        title.textContent = "Совместная аренда";
+        description.textContent = "Найдите жильё с подходящими вам соседями";
+        breadcrumb.textContent = "Найти соседа";
+    } else {
+        title.textContent = "Аренда квартир";
+        description.textContent = "Найдите жильё, которое подходит именно вам";
+        breadcrumb.textContent = "Каталог квартир";
+    }
+
     const currentRequest = ++requestNumber;
 
     renderNumber++;

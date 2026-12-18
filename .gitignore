@@ -8,4 +8,5 @@ __pycache__/
 .aws/
 .agents/
 .codex/
-demo_images/demo_documents/
+demo_images/
+demo_documents/

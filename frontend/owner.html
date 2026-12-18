@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Кабинет собственника — FlatMate</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="house"></i>
+                </div>
+                <span>Flat<span class="accent">Mate</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="/static/catalog.html">Снять жильё</a>
+                <a href="/static/catalog.html?shared_rent=true">Найти соседа</a>
+                <a href="/#advantages">О сервисе</a>
+            </nav>
+
+            <div class="header-actions" id="header-actions">
+                <button class="btn btn-light" onclick="logout()">
+                    Выйти
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <div class="breadcrumbs">
+                <a href="/">Главная</a>
+                <i data-lucide="chevron-right"></i>
+                <span>Кабинет собственника</span>
+            </div>
+
+            <h1>Кабинет собственника</h1>
+            <p>Управляйте недвижимостью и входящими заявками</p>
+
+        </div>
+
+        <div class="dashboard-layout">
+
+            <aside class="dashboard-sidebar">
+
+                <div class="user-info">
+
+                    <div class="user-avatar" id="user-avatar">А</div>
+
+                    <h3 id="user-name">Загрузка...</h3>
+                    <p id="user-email"></p>
+
+                    <span class="role-badge">Собственник</span>
+
+                </div>
+
+                <nav class="dashboard-menu">
+
+                    <button class="menu-item active" data-tab="my-flats">
+                        <i data-lucide="building-2"></i>
+                        Мои объявления
+                    </button>
+
+                    <button class="menu-item" data-tab="create-flat">
+                        <i data-lucide="circle-plus"></i>
+                        Добавить квартиру
+                    </button>
+
+                    <button class="menu-item" data-tab="received">
+                        <i data-lucide="inbox"></i>
+                        Входящие заявки
+                    </button>
+
+                    <button class="menu-item" data-tab="personal">
+                        <i data-lucide="user"></i>
+                        Личные данные
+                    </button>
+
+                    <button class="menu-item logout-button" onclick="logout()">
+                        <i data-lucide="log-out"></i>
+                        Выйти
+                    </button>
+
+                </nav>
+
+            </aside>
+
+            <div class="dashboard-content">
+
+                <section class="dashboard-panel" id="my-flats">
+
+                    <h2>Мои объявления</h2>
+
+                    <p class="panel-description">
+                        Управляйте размещёнными квартирами.
+                    </p>
+
+                    <div id="owner-flats-list"></div>
+
+                </section>
+
+                <section class="dashboard-panel" id="create-flat" hidden>
+
+                    <h2 id="editor-title">Добавить квартиру</h2>
+
+                    <p class="panel-description">
+                        Заполните информацию о квартире и отправьте
+                        документы на проверку.
+                    </p>
+
+                    <form id="flat-form" class="dashboard-form">
+
+                        <div class="form-group full-width">
+                            <label>Название объявления</label>
+                            <input name="title" placeholder="Уютная квартира рядом с метро" minlength="3"
+                                maxlength="150" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Город</label>
+                            <input name="city" placeholder="Москва" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Адрес</label>
+                            <input name="address" placeholder="Улица, дом" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Стоимость в месяц, ₽</label>
+                            <input name="price" type="number" min="1" placeholder="65000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Площадь, м²</label>
+                            <input name="square" type="number" min="1" placeholder="54" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Количество комнат</label>
+
+                            <select name="rooms" required>
+                                <option value="0">Студия</option>
+                                <option value="1">1 комната</option>
+                                <option value="2">2 комнаты</option>
+                                <option value="3">3 комнаты</option>
+                                <option value="4">4 комнаты</option>
+                                <option value="5">5 комнат</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Тип аренды</label>
+
+                            <select name="shared_rent" id="shared-rent-select">
+                                <option value="false">Квартира целиком</option>
+                                <option value="true">Совместная аренда</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Этаж</label>
+                            <input name="floor" type="number" min="1" placeholder="5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Этажей в доме</label>
+                            <input name="total_floors" type="number" min="1" placeholder="12" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Описание</label>
+                            <textarea name="description"
+                                placeholder="Расскажите о квартире, ремонте и расположении..."></textarea>
+                        </div>
+
+                        <div class="full-width" id="neighbor-section" hidden>
+
+                            <h3 class="form-section-title">
+                                Анкета проживающего соседа
+                            </h3>
+
+                            <div class="dashboard-form">
+
+                                <div class="form-group">
+                                    <label>Режим дня</label>
+                                    <select name="sleep_schedule">
+                                        <option value="early">Жаворонок</option>
+                                        <option value="late">Сова</option>
+                                        <option value="mixed">Смешанный</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Курение</label>
+                                    <select name="smoking">
+                                        <option value="false">Нет</option>
+                                        <option value="true">Да</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Домашние животные</label>
+                                    <select name="pets">
+                                        <option value="false">Нет</option>
+                                        <option value="true">Есть</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Чистоплотность</label>
+                                    <select name="cleanliness">
+                                        <option value="1">1 — низкая</option>
+                                        <option value="2">2 — ниже среднего</option>
+                                        <option value="3">3 — средняя</option>
+                                        <option value="4">4 — высокая</option>
+                                        <option value="5">5 — идеальная</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Гости</label>
+                                    <select name="guests">
+                                        <option value="rarely">Редко</option>
+                                        <option value="sometimes">Иногда</option>
+                                        <option value="often">Часто</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Уровень шума</label>
+                                    <select name="noise">
+                                        <option value="quiet">Тихий</option>
+                                        <option value="moderate">Умеренный</option>
+                                        <option value="loud">Шумный</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="full-width">
+
+                            <h3 class="form-section-title">
+                                Фотографии квартиры
+                            </h3>
+
+                            <label class="upload-zone">
+                                <i data-lucide="image-plus"></i>
+
+                                <strong>Выберите фотографии</strong>
+
+                                <span>JPG или PNG, до 10 МБ каждая</span>
+
+                                <input type="file" id="photos" accept="image/jpeg,image/png" multiple>
+                            </label>
+
+                            <div id="photo-preview" class="photo-preview"></div>
+
+                        </div>
+
+                        <div class="full-width">
+
+                            <h3 class="form-section-title">
+                                Документы для проверки
+                            </h3>
+
+                            <div class="verified-info">
+                                <i data-lucide="shield-check"></i>
+
+                                <span>
+                                    Для демонстрации загрузите вымышленные
+                                    документы в формате PDF или JPG до 10 МБ.
+                                </span>
+                            </div>
+
+                            <div class="dashboard-form">
+
+                                <div class="form-group">
+                                    <label>Паспорт собственника</label>
+
+                                    <input type="file" id="passport" accept=".pdf,.jpg,.jpeg">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Выписка ЕГРН</label>
+
+                                    <input type="file" id="egrn" accept=".pdf,.jpg,.jpeg">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="full-width application-actions">
+
+                            <button class="btn btn-primary" type="submit" value="publish">
+                                <i data-lucide="send"></i>
+                                Отправить на проверку
+                            </button>
+
+                            <button class="btn btn-light" type="submit" value="draft">
+                                Сохранить черновик
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <section class="dashboard-panel" id="received" hidden>
+
+                    <h2>Входящие заявки</h2>
+
+                    <p class="panel-description">
+                        Рассматривайте заявки потенциальных арендаторов.
+                    </p>
+
+                    <div id="received-list"></div>
+
+                </section>
+
+                <div id="personal-container"></div>
+
+                <div class="notification" id="notification" role="status" hidden></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/owner.js"></script>
+
+</body>
+
+</html>

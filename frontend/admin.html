@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Администрирование — FlatMate</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="house"></i>
+                </div>
+                <span>Flat<span class="accent">Mate</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="/">Главная</a>
+                <a href="/static/catalog.html">Каталог</a>
+            </nav>
+
+            <div class="header-actions" id="header-actions">
+                <button class="btn btn-light" onclick="logout()">
+                    Выйти
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <div class="breadcrumbs">
+                <a href="/">Главная</a>
+                <i data-lucide="chevron-right"></i>
+                <span>Администрирование</span>
+            </div>
+
+            <h1>Панель администратора</h1>
+            <p>Проверка объявлений и документов собственников</p>
+
+        </div>
+
+        <div class="dashboard-layout">
+
+            <aside class="dashboard-sidebar">
+
+                <div class="user-info">
+
+                    <div class="user-avatar" id="user-avatar">А</div>
+
+                    <h3 id="user-name">Загрузка...</h3>
+                    <p id="user-email"></p>
+
+                    <span class="role-badge">Администратор</span>
+
+                </div>
+
+                <nav class="dashboard-menu">
+
+                    <button class="menu-item active" data-tab="verification">
+                        <i data-lucide="shield-check"></i>
+                        Верификация
+                    </button>
+
+                    <button class="menu-item logout-button" onclick="logout()">
+                        <i data-lucide="log-out"></i>
+                        Выйти
+                    </button>
+
+                </nav>
+
+            </aside>
+
+            <div class="dashboard-content">
+
+                <section class="dashboard-panel" id="verification">
+
+                    <div class="admin-heading">
+
+                        <div>
+                            <h2>Очередь проверки</h2>
+
+                            <p id="pending-count">
+                                Загружаем объявления...
+                            </p>
+                        </div>
+
+                        <button class="btn btn-secondary" id="refresh-button">
+                            <i data-lucide="refresh-cw"></i>
+                            Обновить
+                        </button>
+
+                    </div>
+
+                    <div id="pending-list"></div>
+
+                </section>
+
+                <div class="notification" id="notification" role="status" hidden></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/admin.js"></script>
+
+</body>
+
+</html>

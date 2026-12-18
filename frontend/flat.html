@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Квартира — FlatMate</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="house"></i>
+                </div>
+                <span>Flat<span class="accent">Mate</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="/static/catalog.html">Снять жильё</a>
+                <a href="/static/catalog.html?shared_rent=true">Найти соседа</a>
+                <a href="/#advantages">О сервисе</a>
+            </nav>
+
+            <div class="header-actions" id="header-actions">
+                <a href="/static/login.html" class="btn btn-light">
+                    Войти
+                </a>
+
+                <a href="/static/register.html" class="btn btn-primary">
+                    Регистрация
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+
+            <div class="breadcrumbs">
+                <a href="/">Главная</a>
+                <i data-lucide="chevron-right"></i>
+
+                <a href="/static/catalog.html">Каталог</a>
+                <i data-lucide="chevron-right"></i>
+
+                <span>Объявление</span>
+            </div>
+
+            <h1 id="flat-title">Загрузка...</h1>
+
+            <p id="flat-address"></p>
+
+        </div>
+
+        <div class="flat-layout" id="flat-layout" hidden>
+
+            <div class="flat-main">
+
+                <div class="flat-gallery">
+
+                    <img id="main-photo" alt="Фотография квартиры" hidden>
+
+                    <span id="no-photo">Нет фотографии</span>
+
+                    <div class="verified-badge">
+                        <i data-lucide="badge-check"></i>
+                        Проверено
+                    </div>
+
+                </div>
+
+                <div class="photo-thumbnails" id="photo-thumbnails"></div>
+
+                <div class="property-features">
+
+                    <div class="property-feature">
+                        <i data-lucide="maximize"></i>
+                        <div>
+                            <strong id="flat-square"></strong>
+                            <span>Площадь</span>
+                        </div>
+                    </div>
+
+                    <div class="property-feature">
+                        <i data-lucide="door-open"></i>
+                        <div>
+                            <strong id="flat-rooms"></strong>
+                            <span>Комнаты</span>
+                        </div>
+                    </div>
+
+                    <div class="property-feature">
+                        <i data-lucide="building-2"></i>
+                        <div>
+                            <strong id="flat-floor"></strong>
+                            <span>Этаж</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <section class="detail-block">
+                    <h2>Описание</h2>
+
+                    <p id="flat-description"></p>
+                </section>
+
+                <section class="detail-block">
+                    <h2>Проверка объявления</h2>
+
+                    <div class="verification-box">
+                        <i data-lucide="shield-check"></i>
+
+                        <div>
+                            <h3>Объявление проверено</h3>
+
+                            <p>
+                                Объект допущен к публикации
+                                администратором FlatMate.
+                            </p>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <aside class="flat-sidebar">
+
+                <section class="sidebar-card">
+
+                    <div class="detail-price">
+                        <strong id="flat-price"></strong>
+                        <span>/ месяц</span>
+                    </div>
+
+                    <div class="rent-type" id="rent-type"></div>
+
+                    <div id="application-block"></div>
+
+                </section>
+
+                <section class="sidebar-card" id="matching-block" hidden>
+
+                    <div class="matching-heading">
+                        <div class="feature-icon purple">
+                            <i data-lucide="users"></i>
+                        </div>
+
+                        <h3>Совместимость</h3>
+                    </div>
+
+                    <div id="matching-content"></div>
+
+                </section>
+
+                <div class="safety-notice">
+
+                    <i data-lucide="shield-alert"></i>
+
+                    <p>
+                        Не переводите деньги до осмотра квартиры
+                        и подписания договора.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="house"></i>
+                </div>
+                <span>Flat<span class="accent">Mate</span></span>
+            </a>
+
+            <p>© 2026 FlatMate</p>
+
+            <a href="/static/catalog.html">Каталог квартир</a>
+
+        </div>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/flat.js"></script>
+
+</body>
+
+</html>

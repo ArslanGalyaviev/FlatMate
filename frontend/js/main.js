@@ -100,6 +100,12 @@ async function createFlatCard(flat) {
                 <i data-lucide="badge-check"></i>
                 Проверено
             </div>
+            ${flat.shared_rent ? `
+    <div class="shared-badge">
+        <i data-lucide="users"></i>
+        Совместная аренда
+    </div>
+` : ""}
         </div>
 
         <div class="flat-content">

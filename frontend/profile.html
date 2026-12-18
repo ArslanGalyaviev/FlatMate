@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Личный кабинет — FlatMate</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="house"></i>
+                </div>
+                <span>Flat<span class="accent">Mate</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="/static/catalog.html">Снять жильё</a>
+                <a href="/static/catalog.html?shared_rent=true">Найти соседа</a>
+                <a href="/#advantages">О сервисе</a>
+            </nav>
+
+            <div class="header-actions" id="header-actions">
+                <button class="btn btn-light" onclick="logout()">
+                    Выйти
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <div class="breadcrumbs">
+                <a href="/">Главная</a>
+                <i data-lucide="chevron-right"></i>
+                <span>Личный кабинет</span>
+            </div>
+
+            <h1>Личный кабинет</h1>
+            <p>Управляйте профилем, предпочтениями и заявками</p>
+        </div>
+
+        <div class="dashboard-layout">
+
+            <aside class="dashboard-sidebar">
+
+                <div class="user-info">
+
+                    <div class="user-avatar" id="user-avatar">А</div>
+
+                    <h3 id="user-name">Загрузка...</h3>
+                    <p id="user-email"></p>
+
+                    <span class="role-badge">Арендатор</span>
+
+                </div>
+
+                <nav class="dashboard-menu">
+
+                    <button class="menu-item active" data-tab="personal">
+                        <i data-lucide="user"></i>
+                        Личные данные
+                    </button>
+
+                    <button class="menu-item" data-tab="matching">
+                        <i data-lucide="users"></i>
+                        Анкета совместимости
+                    </button>
+
+                    <button class="menu-item" data-tab="applications">
+                        <i data-lucide="clipboard-list"></i>
+                        Мои заявки
+                    </button>
+
+                    <button class="menu-item logout-button" onclick="logout()">
+                        <i data-lucide="log-out"></i>
+                        Выйти
+                    </button>
+
+                </nav>
+
+            </aside>
+
+            <div class="dashboard-content">
+
+                <section class="dashboard-panel" id="personal">
+
+                    <h2>Личные данные</h2>
+
+                    <p class="panel-description">
+                        Эти данные используются для формирования договора аренды.
+                        Для демонстрации используйте вымышленные данные.
+                    </p>
+
+                    <form id="personal-form" class="dashboard-form">
+
+                        <div class="form-group full-width">
+                            <label for="full_name">ФИО</label>
+                            <input id="full_name" name="full_name" placeholder="Иванов Иван Иванович" minlength="3"
+                                maxlength="150" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="phone">Номер телефона</label>
+                            <input id="phone" name="phone" type="tel" placeholder="+7 (999) 999-99-99" minlength="10"
+                                maxlength="20" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passport_series">Серия паспорта</label>
+                            <input id="passport_series" name="passport_series" placeholder="0000" maxlength="4"
+                                pattern="[0-9]{4}" inputmode="numeric" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passport_number">Номер паспорта</label>
+                            <input id="passport_number" name="passport_number" placeholder="000000" maxlength="6"
+                                pattern="[0-9]{6}" inputmode="numeric" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="passport_issued_by">Кем выдан</label>
+                            <input id="passport_issued_by" name="passport_issued_by"
+                                placeholder="Наименование подразделения" minlength="3" maxlength="255" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passport_issue_date">Дата выдачи</label>
+                            <input id="passport_issue_date" name="passport_issue_date" type="date" required>
+                        </div>
+
+                        <div class="full-width">
+                            <button class="btn btn-primary" type="submit">
+                                <i data-lucide="save"></i>
+                                Сохранить изменения
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <section class="dashboard-panel" id="matching" hidden>
+
+                    <h2>Анкета совместимости</h2>
+
+                    <p class="panel-description">
+                        Расскажите о своих привычках, чтобы мы могли
+                        рассчитать совместимость с будущими соседями.
+                    </p>
+
+                    <form id="matching-form" class="dashboard-form">
+
+                        <div class="form-group">
+                            <label for="sleep_schedule">Режим дня</label>
+
+                            <select id="sleep_schedule" name="sleep_schedule" required>
+                                <option value="">Выберите вариант</option>
+                                <option value="early">Жаворонок</option>
+                                <option value="late">Сова</option>
+                                <option value="mixed">Смешанный</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="smoking">Курите ли вы?</label>
+
+                            <select id="smoking" name="smoking" required>
+                                <option value="">Выберите вариант</option>
+                                <option value="false">Нет</option>
+                                <option value="true">Да</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pets">Домашние животные</label>
+
+                            <select id="pets" name="pets" required>
+                                <option value="">Выберите вариант</option>
+                                <option value="false">Нет животных</option>
+                                <option value="true">Есть животные</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cleanliness">Чистоплотность</label>
+
+                            <select id="cleanliness" name="cleanliness" required>
+                                <option value="">Выберите вариант</option>
+                                <option value="1">1 — редко убираюсь</option>
+                                <option value="2">2 — ниже среднего</option>
+                                <option value="3">3 — средняя</option>
+                                <option value="4">4 — люблю порядок</option>
+                                <option value="5">5 — идеальная чистота</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guests">Как часто приглашаете гостей?</label>
+
+                            <select id="guests" name="guests" required>
+                                <option value="">Выберите вариант</option>
+                                <option value="rarely">Редко</option>
+                                <option value="sometimes">Иногда</option>
+                                <option value="often">Часто</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="noise">Уровень шума</label>
+
+                            <select id="noise" name="noise" required>
+                                <option value="">Выберите вариант</option>
+                                <option value="quiet">Предпочитаю тишину</option>
+                                <option value="moderate">Умеренный</option>
+                                <option value="loud">Люблю шумные компании</option>
+                            </select>
+                        </div>
+
+                        <div class="full-width">
+
+                            <div class="matching-info">
+                                <i data-lucide="sparkles"></i>
+
+                                <p>
+                                    После заполнения анкеты в объявлениях
+                                    с совместной арендой появится процент
+                                    совместимости с соседом.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="full-width">
+                            <button class="btn btn-primary" type="submit">
+                                <i data-lucide="save"></i>
+                                Сохранить анкету
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <section class="dashboard-panel" id="applications" hidden>
+
+                    <h2>Мои заявки</h2>
+
+                    <p class="panel-description">
+                        Отслеживайте статус отправленных заявок на аренду.
+                    </p>
+
+                    <div id="applications-list"></div>
+
+                </section>
+
+                <div class="notification" id="notification" role="status" hidden></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/profile.js"></script>
+
+</body>
+
+</html>
